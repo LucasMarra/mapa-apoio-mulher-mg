@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Mapa de pontos de apoio a mulheres em situacao de violencia em Minas Gerais."
+    />
+    <title>Mapa Seguro MG</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f766e'/%3E%3Ctext x='32' y='38' font-family='Arial,sans-serif' font-size='22' font-weight='700' text-anchor='middle' fill='white'%3EMG%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="preconnect" href="https://tile.openstreetmap.org" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script
+      defer
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script defer src="./data.js"></script>
+    <script defer src="./directory-data.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#resultados">Pular para resultados</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand" aria-label="Mapa Seguro MG">
+          <span class="brand-mark">MG</span>
+          <span>Mapa Seguro MG</span>
+        </div>
+        <nav class="header-actions" aria-label="Acoes rapidas">
+          <a class="header-link emergency" href="tel:190">Ligar 190</a>
+          <a class="header-link" href="tel:180">Ligue 180</a>
+          <a
+            class="header-link"
+            href="https://delegaciavirtual.sids.mg.gov.br/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Delegacia Virtual
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="intro-grid" aria-labelledby="titulo">
+        <div>
+          <p class="context-label">Rede de apoio em Minas Gerais</p>
+          <h1 id="titulo">Encontre atendimento próximo e confiável.</h1>
+          <p class="intro-copy">
+            Busque por cidade, bairro ou tipo de serviço. Em risco imediato,
+            ligue 190.
+          </p>
+        </div>
+        <div class="safety-card" role="note" aria-label="Aviso de seguranca">
+          <strong>Atendimento de urgência</strong>
+          <span>190 Polícia Militar</span>
+          <span>180 orientação e denúncia</span>
+          <span>181 denúncia anônima</span>
+        </div>
+      </section>
+
+      <section class="tool-grid" aria-label="Busca de pontos de apoio">
+        <aside class="control-panel">
+          <div class="quick-actions" aria-label="Canais principais">
+            <a class="action-button danger" href="tel:190">
+              <span aria-hidden="true" class="button-icon">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.3 19.3 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7A2 2 0 0 1 22 16.9Z" />
+                </svg>
+              </span>
+              190
+            </a>
+            <a class="action-button" href="tel:180">
+              <span aria-hidden="true" class="button-icon">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M4 5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-5 5v-5a3 3 0 0 1-3-3V5Z" />
+                </svg>
+              </span>
+              180
+            </a>
+            <a
+              class="action-button"
+              href="https://delegaciavirtual.sids.mg.gov.br/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span aria-hidden="true" class="button-icon">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M14 3h7v7" />
+                  <path d="M10 14 21 3" />
+                  <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" />
+                </svg>
+              </span>
+              BO online
+            </a>
+          </div>
+
+          <div class="search-block">
+            <label for="searchInput">Buscar</label>
+            <div class="input-wrap">
+              <span aria-hidden="true" class="input-icon">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.2-3.2" />
+                </svg>
+              </span>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Cidade, bairro ou serviço"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <label>
+              Cidade
+              <select id="citySelect">
+                <option value="todas">Todas</option>
+              </select>
+            </label>
+            <button id="locationButton" class="secondary-button" type="button">
+              Usar minha localização
+            </button>
+          </div>
+
+          <div class="filter-block" aria-label="Filtros por tipo de servico">
+            <button class="filter-chip is-active" type="button" data-category="todos">
+              Todos
+            </button>
+            <button class="filter-chip" type="button" data-category="delegacia">
+              Delegacia
+            </button>
+            <button class="filter-chip" type="button" data-category="acolhimento">
+              Acolhimento
+            </button>
+            <button class="filter-chip" type="button" data-category="psicossocial">
+              Psicossocial
+            </button>
+            <button class="filter-chip" type="button" data-category="juridico">
+              Jurídico
+            </button>
+            <button class="filter-chip" type="button" data-category="digital">
+              Digital
+            </button>
+          </div>
+
+          <div class="result-meta">
+            <span id="resultCount">0 pontos</span>
+            <span id="locationStatus">Dados públicos verificados em maio/2026.</span>
+          </div>
+
+          <div id="resultados" class="result-list" aria-live="polite"></div>
+        </aside>
+
+        <section class="map-panel" aria-label="Mapa de Minas Gerais">
+          <div id="map" role="application" aria-label="Mapa com pontos de apoio"></div>
+          <div class="map-footer">
+            <span>OpenStreetMap</span>
+            <span id="selectedSummary">Selecione um ponto para ver detalhes.</span>
+          </div>
+        </section>
+      </section>
+
+      <section class="source-strip" aria-label="Fontes e observacoes">
+        <div>
+          <strong>Protótipo UPX6</strong>
+          <span>
+            Confirme horário e disponibilidade antes de se deslocar. Em flagrante
+            ou perigo imediato, acione 190. Pontos complementares podem ter
+            marcador aproximado por cidade.
+          </span>
+        </div>
+        <a href="#fontes">Ver fontes</a>
+      </section>
+    </main>
+
+    <footer id="fontes" class="site-footer">
+      <span>Fontes principais:</span>
+      <a href="https://www.mg.gov.br/" target="_blank" rel="noreferrer">Portal MG</a>
+      <a href="https://prefeitura.pbh.gov.br/saude/saude-da-mulher" target="_blank" rel="noreferrer">PBH Saúde da Mulher</a>
+      <a href="https://www.sinjus.org.br/nm/deams.html" target="_blank" rel="noreferrer">SINJUS-MG / SIMPI</a>
+      <a href="https://www.gov.br/pt-br/servicos/denunciar-e-buscar-ajuda-a-vitimas-de-violencia-contra-mulheres" target="_blank" rel="noreferrer">Ligue 180</a>
+      <a href="https://delegaciavirtual.sids.mg.gov.br/" target="_blank" rel="noreferrer">Delegacia Virtual MG</a>
+    </footer>
+  </body>
+</html>
